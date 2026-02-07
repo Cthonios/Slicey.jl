@@ -1,5 +1,3 @@
-using Slicey
-
 function init_mssg()
 
     print("\nInitializing Slicey, a differentiable Additive Manufacturing Slicing software.....\n")

@@ -1,0 +1,7 @@
+{
+    "units": {
+        "length": "mm",
+        "speed": "mm/s",
+        "time": "s"
+    }
+}

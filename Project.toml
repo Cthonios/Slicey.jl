@@ -4,19 +4,39 @@ version = "0.1.0"
 authors = ["lkgallu "]
 
 [deps]
-BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
+Adapt = "79e6a3ab-5dfb-504d-930d-738a2a938a0e"
 FileIO = "5789e2e9-d7fb-5bc7-8068-2c6fae9b9549"
-GeoIO = "f5a160d5-e41d-4189-8b61-d57781c419e3"
 GeometryBasics = "5c1252a2-5f33-56bf-86c9-59e7332b4326"
+ImageCore = "a09fc81d-aa75-5fe9-8630-4744c3626534"
+ImageIO = "82e4d734-157c-48bb-816b-45c225c6df19"
+ImageMagick = "6218d12a-5da1-5696-b52f-db25d2ecc6d1"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MeshIO = "7269a6da-0436-5bbc-96c2-40638cbb6118"
-Meshes = "eacbb407-ea5a-433e-ab97-5258b1ca43fa"
-Revise = "295af30f-e4ad-537b-8983-00126c2a3abe"
+NearestNeighbors = "b8a86587-4115-5ab1-83bc-aa920d37bbce"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+StructTypes = "856f2bd8-1eba-4b0a-8007-ebc267875bd4"
 
 [compat]
-BenchmarkTools = "1.6.3"
-FileIO = "1.18.0"
-GeoIO = "1.21.5"
-GeometryBasics = "0.5.10"
-MeshIO = "0.5.3"
-Meshes = "0.56.4"
-Revise = "3.13.2"
+Adapt = "4"
+Aqua = "0.8"
+FileIO = "1"
+GeometryBasics = "0.5"
+ImageCore = "0.10"
+ImageIO = "0.6"
+ImageMagick = "1"
+JSON = "1"
+LinearAlgebra = "1"
+MeshIO = "0.5"
+NearestNeighbors = "0.4"
+StaticArrays = "1"
+StructTypes = "1.11.0"
+Test = "1"
+julia = "1"
+
+[extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Aqua", "Test"]

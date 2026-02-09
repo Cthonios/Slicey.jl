@@ -1,0 +1,16 @@
+{
+    "units": {
+        "length": "mm",
+        "speed": "mm/s",
+        "time": "s"
+    },
+    "settings": {
+        "build_stage": {
+            "length": 355.5555,
+            "width": 200.0
+        },
+        "projector": {
+            "resolution": "1920x1080"
+        }
+    }
+}

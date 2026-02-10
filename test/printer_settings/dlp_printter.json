@@ -4,7 +4,12 @@
         "speed": "mm/s",
         "time": "s"
     },
-    "settings": {
+    "geometry": {
+        "default_type": "STLGeometry",
+        "default_parallelism_method": "serial",
+        "default_search_method": "brute_force"
+    },
+    "printer": {
         "build_stage": {
             "length": 355.5555,
             "width": 200.0

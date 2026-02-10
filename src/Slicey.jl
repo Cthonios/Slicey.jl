@@ -13,12 +13,13 @@ using GeometryBasics
 using ImageCore
 using ImageIO
 using ImageMagick
+using ImplicitBVH
 using JSON
 using LinearAlgebra
 using MeshIO
 using NearestNeighbors
 using StaticArrays
-using StructTypes
+using TimerOutputs
 
 # will this fully evaluate the file? will the init_mssg show?
 include("Geometry.jl")
@@ -26,7 +27,7 @@ include("InitializeMessage.jl")
 # re-incroporate TODO
 # include("Slicing_Prep.jl")
 # include("Slicing.jl")
-include("parsers/PrinterSettings.jl")
+include("Settings.jl")
 include("slicers/Slicers.jl")
 
 # Need to include a settings file, something with all the 

@@ -76,6 +76,20 @@ function build_face_centroid_kdtree(geometry::STLGeometry)
     return kdtree
 end
 
+function build_triangle_bvh(
+    geometry::STLGeometry;
+    volume_type = ImplicitBVH.BBox{Float32}
+)
+    vs = geometry.vertices
+    bs = Vector{ImplicitBVH.BoundingVolume{volume_type, Int32, UInt32}}(undef, length(geometry.faces))
+    for (i, face) in enumerate(geometry.faces)
+        # @show face
+        bs[i] = ImplicitBVH.BoundingVolume(volume_type(vs[face[1]], vs[face[2]], vs[face[3]]), Int32(i), UInt32(0))
+        # @show sphere
+    end
+    return BVH(bs, ImplicitBVH.BBox{Float32})
+end
+
 function centroid(geometry::STLGeometry)
     bb = bounding_box(geometry)
     return (bb.origin + (bb.origin + bb.widths)) / 2
@@ -91,12 +105,46 @@ end
 
 function point_in_mesh(
     geometry::STLGeometry,
-    tree,
+    bvh::BVH,
+    p::SVector{3, T}
+) where T <: Number
+    face_pts = face_points(geometry)
+    # Fixed ray direction
+    dir    = Vec3{Float32}(1f0, 0f0, 0f0)
+    invdir = Vec3{Float32}(1f0 / dir[1], Inf32, Inf32)
+    hits = 0
+    traverse(bvh) do node
+        if node.isleaf
+            for i in node.indices
+                # tri = triangles[idx]
+                v0 = SVector{3, T}(face_pts[1, i]...)
+                v1 = SVector{3, T}(face_pts[2, i]...)
+                v2 = SVector{3, T}(face_pts[3, i]...)
+
+                if ray_triangle_intersect(p, dir, v0, v1, v2)
+                    hits += 1
+                end
+            end
+        else
+            ray_bbox_intersect(p, invdir, node.bbox)
+        end
+    end
+
+    return isodd(hits)
+end
+
+function point_in_mesh(
+    geometry::STLGeometry,
+    tree, idxs, dists,
     p::SVector{3, T};
-    radius=T(Inf)
+    # k_nearest_neighbors = 3,
+    radius = T(Inf)
 ) where T <: Number
     # all allocations are coming from this guy below
-    idxs = inrange(tree, p, radius)
+    # idxs = inrange(tree, p, radius)
+    # inrange!(idxs, tree, p, radius)
+    knn!(idxs, dists, tree, p, length(idxs))
+    # @show size(idxs)
     face_pts = face_points(geometry)
     hits = 0
     for i in idxs
@@ -107,6 +155,20 @@ function point_in_mesh(
     end
 
     isodd(hits)
+end
+
+@inline function ray_bbox_intersect(
+    origin::Vec3{Float32},
+    invdir::Vec3{Float32},
+    bbox::ImplicitBVH.BBox{Float32},
+)::Bool
+    t1 = (bbox.min .- origin) .* invdir
+    t2 = (bbox.max .- origin) .* invdir
+
+    tmin = maximum(min.(t1, t2))
+    tmax = minimum(max.(t1, t2))
+
+    return tmax ≥ max(tmin, 0f0)
 end
 
 @inline function ray_intersects_triangle(

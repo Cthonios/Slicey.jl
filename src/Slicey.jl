@@ -4,6 +4,7 @@ module Slicey
 # read_geometry(...) instead of
 # Slicey.read_geometry(...)
 # you have to be careful of conflicting names though
+export BuildStage
 export read_geometry
 
 using Adapt

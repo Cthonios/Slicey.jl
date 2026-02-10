@@ -1,16 +1,32 @@
-abstract type AbstractBuildStage{T <: Number} end
+# abstract type AbstractBuildStage{T <: Number} end
 
-function bounding_box(build_stage::AbstractBuildStage)
+struct BuildStage{T <: Number}
+    bb::GeometryBasics.HyperRectangle{3, T}
+end
+
+function BuildStage(
+    x_bounds::NTuple{2, T}, 
+    y_bounds::NTuple{2, T}
+) where T <: Number
+    xmin, xmax = x_bounds
+    ymin, ymax = y_bounds
+    xlen, ylen = Float32(xmax - xmin), Float32(ymax - ymin)
+    bb = GeometryBasics.HyperRectangle{3, Float32}((xmin, ymin, 0), (xlen, ylen, 0))
+    return BuildStage{Float32}(bb)
+end
+
+function bounding_box(build_stage::BuildStage)
     return build_stage.bb
 end
 
-function centroid(build_stage::AbstractBuildStage)
+function centroid(build_stage::BuildStage)
     bb = bounding_box(build_stage)
     return (bb.origin + (bb.origin + bb.widths)) / 2
 end
 
 abstract type AbstractPrinter{
-    B <: AbstractBuildStage
+    # B <: AbstractBuildStage
+    T <: Number
 } end
 
 # TODO also we can add some
